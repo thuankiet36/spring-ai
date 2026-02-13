@@ -7,19 +7,15 @@ import org.springframework.web.client.RestTemplate;
 
 @Component
 public class FearGreedTool {
-    private static final String API =
-            "https://api.alternative.me/fng/?limit=1";
+  private static final String API = "https://api.alternative.me/fng/?limit=1";
 
-    private final RestTemplate restTemplate;
+  private final RestTemplate restTemplate;
 
-    public FearGreedTool(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
-    }
+  public FearGreedTool(RestTemplate restTemplate) {
+    this.restTemplate = restTemplate;
+  }
 
-
-    public FearGreedDataDto getLatest() {
-        return restTemplate
-                .getForObject(API, FearGreedApiResponse.class)
-                .getData().get(0);
-    }
+  public FearGreedDataDto getLatest() {
+    return restTemplate.getForObject(API, FearGreedApiResponse.class).getData().get(0);
+  }
 }

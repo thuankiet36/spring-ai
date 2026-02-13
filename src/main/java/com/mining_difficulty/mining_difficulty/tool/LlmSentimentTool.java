@@ -16,16 +16,17 @@ import java.util.Map;
 
 @Component
 public class LlmSentimentTool {
-    private final ChatClient chatClient;
-    private final ObjectMapper objectMapper;
+  private final ChatClient chatClient;
+  private final ObjectMapper objectMapper;
 
-    public LlmSentimentTool(ChatClient chatClient, ObjectMapper objectMapper) {
-        this.chatClient = chatClient;
-        this.objectMapper = objectMapper;
-    }
+  public LlmSentimentTool(ChatClient chatClient, ObjectMapper objectMapper) {
+    this.chatClient = chatClient;
+    this.objectMapper = objectMapper;
+  }
 
-    public SentimentResultDto analyze(String title) {
-        String template = """
+  public SentimentResultDto analyze(String title) {
+    String template =
+        """
         You are a professional crypto market analyst.
 
         Analyze sentiment of the following crypto news title.
@@ -40,34 +41,23 @@ public class LlmSentimentTool {
         Title: {title}
         """;
 
-        PromptTemplate promptTemplate = new PromptTemplate(
-                template,
-                Map.of("title", title)
-        );
+    PromptTemplate promptTemplate = new PromptTemplate(template, Map.of("title", title));
 
-        Prompt prompt = promptTemplate.create();
-        ChatResponse chatResponse = chatClient.call(prompt);
-        String content = chatResponse
-                .getResult()
-                .getOutput()
-                .getContent();
-        return parse(content);
-    }
+    Prompt prompt = promptTemplate.create();
+    ChatResponse chatResponse = chatClient.call(prompt);
+    String content = chatResponse.getResult().getOutput().getContent();
+    return parse(content);
+  }
 
-    private SentimentResultDto parse(String json) {
-        try {
-            JsonNode node = objectMapper.readTree(json);
-            return new SentimentResultDto(
-                    NewsSentimentLevel.valueOf(node.get("sentiment").asText()),
-                    node.get("confidence").asDouble(),
-                    node.get("reason").asText()
-            );
-        } catch (Exception e) {
-            return new SentimentResultDto(
-                    NewsSentimentLevel.NEUTRAL,
-                    0.5,
-                    "Fallback sentiment"
-            );
-        }
+  private SentimentResultDto parse(String json) {
+    try {
+      JsonNode node = objectMapper.readTree(json);
+      return new SentimentResultDto(
+          NewsSentimentLevel.valueOf(node.get("sentiment").asText()),
+          node.get("confidence").asDouble(),
+          node.get("reason").asText());
+    } catch (Exception e) {
+      return new SentimentResultDto(NewsSentimentLevel.NEUTRAL, 0.5, "Fallback sentiment");
     }
+  }
 }

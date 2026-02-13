@@ -4,7 +4,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class VolatilityTool {
-    public double calculate30d() {
-        return 4.2;
-    }
+  public double calculate30d() {
+    return 4.2;
+  }
 }

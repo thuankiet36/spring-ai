@@ -1,7 +1,6 @@
 package com.mining_difficulty.mining_difficulty.domain;
 
 public enum NewsSentimentLevel {
-
     NEGATIVE(8),
     NEUTRAL(5),
     POSITIVE(3);
